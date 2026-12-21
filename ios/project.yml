@@ -1,0 +1,55 @@
+name: TailRemoteViewer
+options:
+  bundleIdPrefix: com.example.tailremote
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TailRemoteViewer:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - TailRemoteViewer/Sources
+      - TailRemoteViewer/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.tailremote.viewer
+        PRODUCT_NAME: TailRemote
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: TailRemoteViewer/Info.plist
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: TailRemoteViewer/Info.plist
+      properties:
+        CFBundleDisplayName: TailRemote
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: false
+        UIStatusBarHidden: false
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Scan the QR code shown by the TailRemote host.
+        NSLocalNetworkUsageDescription: Connect to TailRemote hosts on your local network (LAN / VPN mode).
+        NSAppTransportSecurity:
+          # LAN / VPN mode serves the viewer over plain http://<ip>:<port>
+          NSAllowsArbitraryLoads: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsLocalNetworking: true
